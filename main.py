@@ -1,5 +1,6 @@
 from product_manager import ProductManager
 from product import Product
+from cart import Cart
 
 if __name__ == "__main__":
     data:list[Product] = [Product("Laptop", 999.99, 10), Product("Smartphone", 499.99, 20), Product("Headphones", 199.99, 15),
@@ -16,3 +17,11 @@ if __name__ == "__main__":
     print("Products Information:")
     print(manager.get_products_info()) #Printing the information of all products
     print(f"\nTotal Price of All Products: ${manager.get_total_products_price():.2f}") #Printing the total price of all products
+
+    cart:Cart = Cart() #Creating a new cart
+    cart.add_to_cart(data[0], 2) #Adding 2 Laptops to the cart
+    cart.add_to_cart(data[1], 1) #Adding 1 Smartphone to the cart
+    print(f"\nCart Items:\n{cart.get_cart_items_info()}") #Printing the information of all items in the cart
+    print(f"\nTotal Price in Cart: ${cart.get_cart_total():.2f}") #Printing the total price of all items in the cart
+
+    
