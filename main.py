@@ -1,5 +1,7 @@
 from product_manager import ProductManager
 from product import Product
+from cart import Cart
+import random
 
 if __name__ == "__main__":
     data:list[Product] = [Product("Laptop", 999.99, 10), Product("Smartphone", 499.99, 20), Product("Headphones", 199.99, 15),
@@ -12,3 +14,15 @@ if __name__ == "__main__":
 
     manager:ProductManager = ProductManager(data) #Passing the list of products to the ProductManager
     manager.add_product(Product("Tablet", 299.99, 15)) #Adding a new product to the list
+
+    print("Products Information:")
+    print(manager.get_products_info()) #Printing the information of all products
+    print(f"\nTotal Price of All Products: ${manager.get_total_products_price():.2f}") #Printing the total price of all products
+
+    cart:Cart = Cart() #Creating a new cart
+    for _ in range(3): #Adding 3 random products to the cart
+        random_product:Product = random.choice(manager.products)
+        cart.add_to_cart(random_product, 1) #Adding the random product to the cart
+
+    print(f"\nCart Items:\n{cart.get_cart_items_info()}") #Printing the information of all items in the cart
+    print(f"\nTotal Price in Cart: ${cart.get_cart_total():.2f}") #Printing the total price of all items in the cart
