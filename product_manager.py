@@ -13,3 +13,6 @@ class ProductManager:
     
     def get_total_products_price(self):
         return sum(product.price * product.get_quantity() for product in self.products)
+
+    def remove_product(self, product_name: str):
+        self.products = [product for product in self.products if product.name != product_name] #Creates a new list of products excluding the product with the specified name
