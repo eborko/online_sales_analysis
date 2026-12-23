@@ -1,7 +1,7 @@
 from product_manager import ProductManager
 from product import Product
 from cart import Cart
-from typing import random
+import random
 
 if __name__ == "__main__":
     data:list[Product] = [Product("Laptop", 999.99, 10), Product("Smartphone", 499.99, 20), Product("Headphones", 199.99, 15),
@@ -26,4 +26,3 @@ if __name__ == "__main__":
 
     print(f"\nCart Items:\n{cart.get_cart_items_info()}") #Printing the information of all items in the cart
     print(f"\nTotal Price in Cart: ${cart.get_cart_total():.2f}") #Printing the total price of all items in the cart
-
