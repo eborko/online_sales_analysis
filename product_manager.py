@@ -8,7 +8,8 @@ class ProductManager:
         self.products.append(product)
 
     def get_products_info(self):
-        return [product.get_info() for product in self.products]
-
-    def get_total_price(self):
+        info:str = "\n".join(product.get_info() for product in self.products)
+        return info
+    
+    def get_total_products_price(self):
         return sum(product.price * product.get_quantity() for product in self.products)

@@ -8,7 +8,7 @@ class Product:
         return f"Product Name: {self.name}, Price: ${self.price:.2f}, Quantity: {self.__quantity}"
 
     def get_quantity(self):
-        return self.__uantity
+        return self.__quantity
 
     def set_quantity(self, quantity):
         if quantity < 0:
